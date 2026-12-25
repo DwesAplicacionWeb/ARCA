@@ -1,0 +1,23 @@
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 3, 29 June 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+Este proyecto (Refugio Offline) se distribuye bajo los términos de la
+Licencia Pública General de GNU versión 3 (GPL-3.0).
+
+El texto completo oficial de la licencia está disponible en:
+https://www.gnu.org/licenses/gpl-3.0.txt
+
+Resumen breve (no sustituye al texto legal completo):
+- Puedes usar, estudiar, compartir y modificar este software libremente.
+- Cualquier obra derivada que distribuyas debe mantener la licencia GPL-3.0
+  e incluir el código fuente correspondiente.
+- Este software se proporciona "tal cual", SIN GARANTÍA de ningún tipo,
+  expresa ni implícita.
+
+Nota sobre dependencias de terceros:
+La Fase 3 integrará org.kiwix:libkiwix (GPL-3.0). Todas las demás
+dependencias utilizan licencias compatibles (MIT, BSD, Apache-2.0).

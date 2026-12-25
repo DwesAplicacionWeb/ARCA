@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "name": "Catálogo de ejemplo - Refugio Offline España",
+  "updated_at": "2026-12-24",
+  "packages": [
+    {
+      "id": "mapa-navarra-pmtiles",
+      "name": "Mapa de Navarra (OpenStreetMap / PMTiles)",
+      "description": "Cartografía vectorial offline de Navarra para MapLibre. Sustituye la URL y el SHA-256 por tu archivo real.",
+      "category": "Mapas",
+      "version": "2026.12",
+      "download_size": 85000000,
+      "install_size": 85000000,
+      "source": "OpenStreetMap / Protomaps",
+      "license": "ODbL (© OpenStreetMap contributors)",
+      "updated_at": "2026-12-24",
+      "package_type": "pmtiles",
+      "url": "https://TU_SERVIDOR_O_GITHUB_RELEASES/navarra.pmtiles",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "mapa-pais-vasco-pmtiles",
+      "name": "Mapa del País Vasco (IGN / CNIG convertido a PMTiles)",
+      "description": "Ejemplo de paquete convertido desde MBTiles oficial del IGN/CNIG España.",
+      "category": "Mapas",
+      "version": "2026.12",
+      "download_size": 110000000,
+      "install_size": 110000000,
+      "source": "Instituto Geográfico Nacional (ign.es)",
+      "license": "CC-BY 4.0 ign.es",
+      "updated_at": "2026-12-24",
+      "package_type": "pmtiles",
+      "url": "https://TU_SERVIDOR_O_GITHUB_RELEASES/pais_vasco.pmtiles",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}
