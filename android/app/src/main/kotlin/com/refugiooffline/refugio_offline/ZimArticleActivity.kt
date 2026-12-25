@@ -49,8 +49,9 @@ class ZimArticleActivity : Activity() {
         textZoom = intent.getIntExtra(EXTRA_TEXT_ZOOM, 100).coerceIn(70, 200)
 
         val (id, archive) = try {
+            ZimManager.ensureInitialized(applicationContext)
             ZimManager.getOrOpenByPath(filePath)
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             Toast.makeText(
                 this,
                 "No se pudo abrir el archivo ZIM: ${e.message}",

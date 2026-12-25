@@ -30,9 +30,11 @@ class _KiwixCatalogScreenState extends State<KiwixCatalogScreen> {
   static const List<({String label, String query})> _quickFilters =
       <({String label, String query})>[
     (label: 'Wikipedia', query: 'wikipedia'),
-    (label: 'Medicina', query: 'medicina'),
+    (label: 'Medicina', query: 'medicine'),
     (label: 'Wikilibros', query: 'wikibooks'),
-    (label: 'Ciencia', query: 'ciencia'),
+    (label: 'Geografía', query: 'geography'),
+    (label: 'Historia', query: 'history'),
+    (label: 'Matemáticas', query: 'mathematics'),
     (label: 'Todo (ES)', query: ''),
   ];
 

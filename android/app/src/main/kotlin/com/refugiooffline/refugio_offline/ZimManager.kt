@@ -1,5 +1,7 @@
 package com.refugiooffline.refugio_offline
 
+import android.content.Context
+import org.kiwix.libkiwix.JNIKiwix
 import org.kiwix.libzim.Archive
 import org.kiwix.libzim.EntryNotFoundException
 import org.kiwix.libzim.Query
@@ -18,8 +20,38 @@ object ZimManager {
     private val openArchives = ConcurrentHashMap<String, Archive>()
     private val archivePaths = ConcurrentHashMap<String, String>()
 
+    @Volatile
+    private var jniInitialized = false
+
+    @Volatile
+    private var appContext: Context? = null
+
+    /**
+     * Carga las librerías nativas de `libkiwix` / `libzim` en el orden requerido
+     * mediante `JNIKiwix` (`ReLinker`). Debe invocarse antes de instanciar `Archive`.
+     */
     @Synchronized
-    fun openArchive(filePath: String): Map<String, Any?> {
+    fun ensureInitialized(context: Context? = null) {
+        if (context != null) {
+            appContext = context.applicationContext
+        }
+        if (jniInitialized) return
+        val ctx = appContext
+        if (ctx != null) {
+            JNIKiwix(ctx)
+        } else {
+            System.loadLibrary("c++_shared")
+            System.loadLibrary("kiwix")
+            System.loadLibrary("zim")
+            System.loadLibrary("kiwix_wrapper")
+            System.loadLibrary("zim_wrapper")
+        }
+        jniInitialized = true
+    }
+
+    @Synchronized
+    fun openArchive(filePath: String, context: Context? = null): Map<String, Any?> {
+        ensureInitialized(context)
         val file = File(filePath)
         if (!file.exists() || !file.isFile) {
             throw IllegalArgumentException("El archivo ZIM no existe: $filePath")

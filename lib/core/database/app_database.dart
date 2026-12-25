@@ -386,16 +386,22 @@ class AppDatabase {
 
   /// Inserta la estructura de guías esenciales demostrativas si aún no existe.
   void ensureEssentialGuidesSeeded() {
-    final existing = _db.select(
-      "SELECT COUNT(*) AS cnt FROM documents WHERE source_type = 'essential';",
+    final existingRows = _db.select(
+      "SELECT file_path FROM documents WHERE source_type = 'essential';",
     );
-    final count = (existing.first['cnt'] as int?) ?? 0;
-    if (count > 0) return;
+    final existingPaths = existingRows
+        .map((row) => row['file_path'] as String)
+        .toSet();
+
+    final missingEntries = kEssentialGuideSeed
+        .where((entry) => !existingPaths.contains('essential://${entry.filename}'))
+        .toList();
+    if (missingEntries.isEmpty) return;
 
     final now = DateTime.now().millisecondsSinceEpoch;
     _db.execute('BEGIN;');
     try {
-      for (final entry in kEssentialGuideSeed) {
+      for (final entry in missingEntries) {
         final totalBytes = entry.sections.fold<int>(
           0,
           (sum, section) => sum + section.title.length + section.body.length,

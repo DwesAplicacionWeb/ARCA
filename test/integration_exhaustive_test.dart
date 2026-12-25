@@ -72,7 +72,7 @@ void main() {
         () {
       final version = db.rawDb.select('PRAGMA user_version;').first.values.first;
       expect(version, 6);
-      expect(db.listDocuments(sourceType: 'essential').length, 7);
+      expect(db.listDocuments(sourceType: 'essential').length, 11);
       expect(db.listDocuments(sourceType: 'medical_card').length, 11);
       expect(db.listPrepChecklist('Mochila 72 h'), isNotEmpty);
       expect(db.listPrepChecklist('Kit de apagón'), isNotEmpty);

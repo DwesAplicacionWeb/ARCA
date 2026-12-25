@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -17,6 +19,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final TextEditingController _searchController = TextEditingController();
   bool _updateCheckStarted = false;
+  Timer? _updateCheckTimer;
 
   @override
   void didChangeDependencies() {
@@ -25,7 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _updateCheckStarted = true;
       final appState = AppStateScope.of(context);
       if (appState.autoCheckUpdates && appState.githubRepo.isNotEmpty) {
-        Future<void>.delayed(const Duration(seconds: 1), () async {
+        _updateCheckTimer = Timer(const Duration(seconds: 1), () async {
           final update = await appState.checkForAppUpdate();
           if (!mounted || update == null) return;
           await showAppUpdateDialog(context, update);
@@ -36,6 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
+    _updateCheckTimer?.cancel();
     _searchController.dispose();
     super.dispose();
   }

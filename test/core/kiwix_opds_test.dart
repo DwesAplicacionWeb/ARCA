@@ -53,5 +53,47 @@ void main() {
       expect(e.updatedDate, '2026-09-08');
       expect(e.downloadUrl, startsWith('https://'));
     });
+
+    test('excluye actores, baloncesto, fútbol y Venezuela del catálogo Kiwix', () {
+      const sampleXml = '''<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <id>1</id>
+    <title>Actores de Wikipedia</title>
+    <name>wikipedia_es_movies</name>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/a.zim" length="100" />
+  </entry>
+  <entry>
+    <id>2</id>
+    <title>Baloncesto</title>
+    <name>wikipedia_es_basketball</name>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/b.zim" length="100" />
+  </entry>
+  <entry>
+    <id>3</id>
+    <title>Fútbol por Wikipedia</title>
+    <name>wikipedia_es_football</name>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/c.zim" length="100" />
+  </entry>
+  <entry>
+    <id>4</id>
+    <title>Enciclopedia de Venezuela</title>
+    <name>wikipedia_es_venezuela</name>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/d.zim" length="100" />
+  </entry>
+  <entry>
+    <id>5</id>
+    <title>Wikipedia Médica</title>
+    <name>wikipedia_es_medicine</name>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/med.zim" length="100" />
+  </entry>
+</feed>''';
+
+      final filtered = KiwixOpdsService.parseOpdsXml(sampleXml)
+          .where((e) => !KiwixOpdsService.isExcludedEntry(e))
+          .toList();
+      expect(filtered.length, 1);
+      expect(filtered.first.name, 'wikipedia_es_medicine');
+    });
   });
 }

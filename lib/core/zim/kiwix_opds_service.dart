@@ -76,7 +76,30 @@ class KiwixOpdsService {
     return Uri.parse(baseEntriesUrl).replace(queryParameters: params);
   }
 
-  /// Descarga el feed XML oficial de Kiwix y devuelve las entradas disponibles.
+  /// Términos excluidos del catálogo Kiwix (por nombre interno o título).
+  static const List<String> excludedKeywords = <String>[
+    'actor',
+    'actores',
+    'movies',
+    'baloncesto',
+    'basketball',
+    'futbol',
+    'fútbol',
+    'football',
+    'venezuela',
+  ];
+
+  /// Devuelve `true` si la entrada debe ocultarse del catálogo filtrado.
+  static bool isExcludedEntry(KiwixCatalogEntry entry) {
+    final haystack = '${entry.title} ${entry.name} ${entry.summary}'
+        .toLowerCase();
+    for (final keyword in excludedKeywords) {
+      if (haystack.contains(keyword)) return true;
+    }
+    return false;
+  }
+
+  /// Descarga el feed XML oficial de Kiwix y devuelve las entradas filtradas.
   Future<List<KiwixCatalogEntry>> fetchSpanishEntries({
     String query = '',
     String category = '',
@@ -101,7 +124,9 @@ class KiwixOpdsService {
         );
       }
       final xmlText = await response.transform(const Utf8Decoder()).join();
-      return parseOpdsXml(xmlText);
+      return parseOpdsXml(xmlText)
+          .where((entry) => !isExcludedEntry(entry))
+          .toList();
     } finally {
       client.close(force: true);
     }

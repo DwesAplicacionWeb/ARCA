@@ -41,12 +41,16 @@ void main() {
       db.close();
     });
 
-    test('siembra las 7 áreas esenciales con contenido táctico real', () {
+    test('siembra las 11 guías esenciales (incluyendo radio, PMR446 y Meshtastic)', () {
       final essentials = db.listDocuments(sourceType: 'essential');
-      expect(essentials.length, 7);
+      expect(essentials.length, 11);
       for (final doc in essentials) {
         expect(doc.title, isNot(contains('[CONTENIDO DEMOSTRATIVO]')));
       }
+      expect(fts.searchSync('meshtastic'), isNotEmpty);
+      expect(fts.searchSync('pmr446'), isNotEmpty);
+      expect(fts.searchSync('eu_868'), isNotEmpty);
+      expect(fts.searchSync('sulfatados'), isNotEmpty);
     });
 
     test('búsqueda tolerante a tildes y mayúsculas', () {

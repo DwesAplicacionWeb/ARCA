@@ -130,11 +130,12 @@ class MainActivity : FlutterActivity() {
                 when (call.method) {
                     "openArchive" -> {
                         val filePath = call.argument<String>("filePath").orEmpty()
+                        val appCtx = applicationContext
                         zimExecutor.execute {
                             try {
-                                val meta = ZimManager.openArchive(filePath)
+                                val meta = ZimManager.openArchive(filePath, appCtx)
                                 mainHandler.post { result.success(meta) }
-                            } catch (e: Exception) {
+                            } catch (e: Throwable) {
                                 mainHandler.post {
                                     result.error(
                                         "ZIM_OPEN_ERROR",
@@ -159,12 +160,14 @@ class MainActivity : FlutterActivity() {
                         val title = call.argument<String>("archiveTitle").orEmpty()
                         val query = call.argument<String>("query").orEmpty()
                         val limit = call.argument<Int>("limit") ?: 20
+                        val appCtx = applicationContext
                         zimExecutor.execute {
                             try {
+                                ZimManager.ensureInitialized(appCtx)
                                 val (id, archive) = ZimManager.getOrOpenByPath(filePath)
                                 val hits = ZimManager.searchArchive(archive, id, title, query, limit)
                                 mainHandler.post { result.success(hits) }
-                            } catch (e: Exception) {
+                            } catch (e: Throwable) {
                                 mainHandler.post {
                                     result.error(
                                         "ZIM_SEARCH_ERROR",
